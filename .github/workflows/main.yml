@@ -1,0 +1,93 @@
+name: Sync forks
+
+on:
+  schedule:
+    # 每天北京时间 03:17 运行（UTC 19:17）
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: ${{ matrix.fork }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fork: canmy777/edgetunnel
+            upstream: cmliu/edgetunnel
+            branch: main
+          - fork: canmy777/Rules
+            upstream: BOBOLAOSHIV587/Rules
+            branch: main
+          - fork: canmy777/node-ws
+            upstream: eooce/node-ws
+            branch: main
+          - fork: canmy777/gate
+            upstream: hezhanleiok/gate
+            branch: main
+          - fork: canmy777/IDM_Pro_Tool
+            upstream: angusdevgo/IDM_Pro_Tool
+            branch: main
+          - fork: canmy777/cfnew-p
+            upstream: byJoey/cfnew-panel
+            branch: main
+          - fork: canmy777/cfnew-node
+            upstream: byJoey/cfnew-node
+            branch: main
+          - fork: canmy777/MiSub
+            upstream: imzyb/MiSub
+            branch: main
+          - fork: canmy777/dun
+            upstream: byJoey/dun
+            branch: main
+          - fork: canmy777/usque-custom-pro
+            upstream: KJGX66F/usque-custom-pro
+            branch: main
+          - fork: canmy777/cfnew
+            upstream: byJoey/cfnew
+            branch: main
+          - fork: canmy777/nodejs-argo
+            upstream: eooce/nodejs-argo
+            branch: main
+          - fork: canmy777/Node.js
+            upstream: eishare/Node.js
+            branch: main
+          - fork: canmy777/nodejs
+            upstream: hc990275/nodejs
+            branch: main
+          - fork: canmy777/Cloudflare-Tunnel-Panel
+            upstream: eooce/Cloudflare-Tunnel-Panel
+            branch: main
+          - fork: canmy777/python-xray-argo
+            upstream: eooce/python-xray-argo
+            branch: main
+          - fork: canmy777/CF-Workers-CheckSocks5
+            upstream: cmliu/CF-Workers-CheckSocks5
+            branch: main
+          - fork: canmy777/sbx-native
+            upstream: eooce/sbx-native
+            branch: main
+          - fork: canmy777/luci-app-gecoosac
+            upstream: laipeng668/luci-app-gecoosac
+            branch: main
+          - fork: canmy777/ssh_tool
+            upstream: eooce/ssh_tool
+            branch: main
+          - fork: canmy777/CF-Workers-SUB
+            upstream: cmliu/CF-Workers-SUB
+            branch: archive
+          - fork: canmy777/cloudflare-Management
+            upstream: fangovo/cloudflare-Management
+            branch: main
+    steps:
+      - name: Sync ${{ matrix.fork }} from ${{ matrix.upstream }}
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+        run: |
+          gh repo sync "${{ matrix.fork }}" \
+            --source "${{ matrix.upstream }}" \
+            --branch "${{ matrix.branch }}"
