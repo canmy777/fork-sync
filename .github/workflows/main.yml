@@ -56,9 +56,6 @@ jobs:
           - fork: canmy777/Node.js
             upstream: eishare/Node.js
             branch: main
-          - fork: canmy777/nodejs
-            upstream: hc990275/nodejs
-            branch: main
           - fork: canmy777/Cloudflare-Tunnel-Panel
             upstream: eooce/Cloudflare-Tunnel-Panel
             branch: main
