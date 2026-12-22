@@ -1,8 +1,8 @@
 # fork-sync
 
-每天北京时间 03:17 自动把下面 21 个 fork 同步到各自上游的最新提交，也可在 Actions 页面手动触发（Sync forks → Run workflow）。
+每天北京时间 03:17 自动把下面 20 个 fork 同步到各自上游的最新提交，也可在 Actions 页面手动触发（Sync forks → Run workflow）。
 
-同步使用 `gh repo sync`，不带 `--force`：有自己提交的仓库走 merge，冲突时只挂那一个 job，不会冲掉本地改动。需要仓库 Secret `SYNC_PAT`（fine-grained PAT，只选这 21 个仓库，Contents + Workflows 读写）。
+同步使用 `gh repo sync`，不带 `--force`：有自己提交的仓库走 merge，冲突时只挂那一个 job，不会冲掉本地改动。需要仓库 Secret `SYNC_PAT`（fine-grained PAT，只选这 20 个仓库，Contents + Workflows 读写）。
 
 | Fork | 上游 | 分支 |
 | --- | --- | --- |
@@ -18,7 +18,6 @@
 | canmy777/usque-custom-pro | KJGX66F/usque-custom-pro | main |
 | canmy777/cfnew | byJoey/cfnew | main |
 | canmy777/nodejs-argo | eooce/nodejs-argo | main |
-| canmy777/Node.js | eishare/Node.js | main |
 | canmy777/Cloudflare-Tunnel-Panel | eooce/Cloudflare-Tunnel-Panel | main |
 | canmy777/python-xray-argo | eooce/python-xray-argo | main |
 | canmy777/CF-Workers-CheckSocks5 | cmliu/CF-Workers-CheckSocks5 | main |
