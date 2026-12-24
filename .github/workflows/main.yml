@@ -26,62 +26,54 @@ jobs:
           - fork: canmy777/node-ws
             upstream: eooce/node-ws
             branch: main
-          - fork: canmy777/gate
-            upstream: hezhanleiok/gate
-            branch: main
-          - fork: canmy777/IDM_Pro_Tool
-            upstream: angusdevgo/IDM_Pro_Tool
-            branch: main
-          - fork: canmy777/cfnew-p
-            upstream: byJoey/cfnew-panel
-            branch: main
-          - fork: canmy777/cfnew-node
-            upstream: byJoey/cfnew-node
-            branch: main
-          - fork: canmy777/MiSub
-            upstream: imzyb/MiSub
-            branch: main
-          - fork: canmy777/dun
-            upstream: byJoey/dun
-            branch: main
-          - fork: canmy777/usque-custom-pro
-            upstream: KJGX66F/usque-custom-pro
-            branch: main
-          - fork: canmy777/cfnew
-            upstream: byJoey/cfnew
-            branch: main
-          - fork: canmy777/nodejs-argo
-            upstream: eooce/nodejs-argo
-            branch: main
-          - fork: canmy777/Cloudflare-Tunnel-Panel
-            upstream: eooce/Cloudflare-Tunnel-Panel
-            branch: main
-          - fork: canmy777/python-xray-argo
-            upstream: eooce/python-xray-argo
-            branch: main
-          - fork: canmy777/CF-Workers-CheckSocks5
-            upstream: cmliu/CF-Workers-CheckSocks5
-            branch: main
-          - fork: canmy777/sbx-native
-            upstream: eooce/sbx-native
-            branch: main
-          - fork: canmy777/luci-app-gecoosac
-            upstream: laipeng668/luci-app-gecoosac
-            branch: main
-          - fork: canmy777/ssh_tool
-            upstream: eooce/ssh_tool
+          - fork: canmy777/worker-vless
+            upstream: zizifn/worker-vless
             branch: main
           - fork: canmy777/CF-Workers-SUB
             upstream: cmliu/CF-Workers-SUB
-            branch: archive
+            branch: main
+          - fork: canmy777/CM-Edgetunnel
+            upstream: cmliu/CM-Edgetunnel
+            branch: main
+          - fork: canmy777/CF-Workers-CheckProxyIP
+            upstream: cmliu/CF-Workers-CheckProxyIP
+            branch: main
+          - fork: canmy777/cfnew
+            upstream: cmliu/cfnew
+            branch: main
+          - fork: canmy777/cfnew-panel
+            upstream: cmliu/cfnew-panel
+            branch: main
+          - fork: canmy777/CloudFlare-AI-Insight-Daily
+            upstream: justlovemaki/CloudFlare-AI-Insight-Daily
+            branch: main
+          - fork: canmy777/CloudflareSpeedTest
+            upstream: XIU2/CloudflareSpeedTest
+            branch: master
+          - fork: canmy777/cloudflare_temp_email
+            upstream: dreamhunter2333/cloudflare_temp_email
+            branch: main
           - fork: canmy777/cloudflare-Management
-            upstream: fangovo/cloudflare-Management
+            upstream: cmliu/cloudflare-Management
+            branch: main
+          - fork: canmy777/fanout
+            upstream: byJoey/fanout
+            branch: main
+          - fork: canmy777/CF-Server-Monitor
+            upstream: huilang-me/CF-Server-Monitor
+            branch: main
+          - fork: canmy777/domain-autocheck
+            upstream: jy02739244/domain-autocheck
             branch: main
     steps:
-      - name: Sync ${{ matrix.fork }} from ${{ matrix.upstream }}
+      - name: Sync fork with upstream
         env:
-          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          FORK: ${{ matrix.fork }}
+          UPSTREAM: ${{ matrix.upstream }}
+          BRANCH: ${{ matrix.branch }}
         run: |
-          gh repo sync "${{ matrix.fork }}" \
-            --source "${{ matrix.upstream }}" \
-            --branch "${{ matrix.branch }}"
+          set -euo pipefail
+          echo "Syncing $FORK:$BRANCH <- $UPSTREAM:$BRANCH"
+          gh api -X POST "repos/$FORK/merge-upstream" -f branch="$BRANCH" \
+            || echo "::warning::merge-upstream failed for $FORK (可能有冲突，需手动处理)"
